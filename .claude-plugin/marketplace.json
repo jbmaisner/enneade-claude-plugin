@@ -1,0 +1,8 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "enneade-claude-plugin",
+  "owner": { "name": "enneade" },
+  "plugins": [
+    { "name": "enneade", "description": "Skills et règles personnels.", "source": "./" }
+  ]
+}
