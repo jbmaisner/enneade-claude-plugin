@@ -20,17 +20,17 @@ Les skills sont ensuite disponibles sous le préfixe `enneade:` (`enneade:status
 ### `status` — status d'un dépôt git
 
 Déclenché quand on tape simplement « status » dans un dépôt. Collecte l'état du dépôt avec des commandes git en lecture
-(`git fetch --prune`, `git status`, `git worktree list`, `git branch -vv --all`, `git rev-list`) et le restitue dans un
-gabarit fixe :
+(`git fetch --prune`, `git status`, `git worktree list`, `git branch -vv --all`, `git rev-list`), et les PR des branches
+avec `gh` sur GitHub, puis le restitue dans un gabarit fixe :
 
 - la branche courante, son amont, son avance ou son retard et l'état du working tree ;
 - les worktrees et leur état ;
-- les branches locales et distantes, fusionnées ou non dans la branche par défaut ;
+- les branches locales et distantes, fusionnées ou non dans la branche par défaut, y compris par une PR aux commits regroupés ;
 - les éléments nettoyables (worktrees ou branches déjà fusionnés, amont disparu), avec la commande proposée pour chacun.
 
 S'il y a des éléments nettoyables, le skill propose ensuite un nettoyage interactif : il demande lesquels supprimer
-(choix multiple), puis supprime seulement ceux qui sont choisis, sans option de forçage, et affiche un court compte
-rendu. Rien n'est supprimé sans accord ; la branche par défaut, le worktree principal et le worktree courant ne sont
+(choix multiple), puis supprime seulement ceux qui sont choisis et affiche un court compte rendu. Le forçage ne sert
+qu'à une branche fusionnée par une PR aux commits regroupés, si elle finit encore sur le dernier commit de cette PR. Rien n'est supprimé sans accord ; la branche par défaut, le worktree principal et le worktree courant ne sont
 jamais touchés.
 
 ### `sentry` — status Sentry d'un projet
